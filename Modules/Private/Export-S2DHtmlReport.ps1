@@ -353,7 +353,7 @@ tr:hover{background:#f3f2f1}
 
 <div class="section">
   <h2>Capacity Model</h2>
-  <p style="margin-bottom:14px;font-size:12px;color:var(--muted)">Theoretical pipeline showing how raw storage should be accounted for under S2D best practices. Each stage represents a recommended deduction. Actual provisioning state is in the Volume Map and Health Checks below. &nbsp;<a href="https://learn.microsoft.com/en-us/azure-stack/hci/concepts/plan-volumes" target="_blank" style="color:#0078d4">Microsoft S2D capacity planning docs &#8599;</a></p>
+  <p style="margin-bottom:14px;font-size:12px;color:var(--muted)">Theoretical pipeline showing how raw storage should be accounted for under S2D best practices. Each stage represents a recommended deduction. Actual provisioning state is in the Volume Map and Health Checks below. &nbsp;<a href="https://learn.microsoft.com/azure/azure-local/concepts/plan-volumes" target="_blank" style="color:#0078d4">Microsoft S2D capacity planning docs &#8599;</a></p>
   <div class="toggle-row">
     <span>Display unit:</span>
     <button class="toggle-btn" onclick="toggleUnit()">Toggle TiB / TB</button>

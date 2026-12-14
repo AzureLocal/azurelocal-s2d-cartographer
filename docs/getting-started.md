@@ -100,7 +100,7 @@ $cache = Get-S2DCacheTierInfo
 $waterfall = Get-S2DCapacityWaterfall
 $waterfall.Stages | Format-Table Stage, Name, Size, Delta, Status
 
-# 11 health checks (includes thin provisioning risk checks 6 and 11)
+# 12 health checks (check 12 is informational only)
 $health = Get-S2DHealthStatus
 $health | Format-Table CheckName, Severity, Status, Details
 ```

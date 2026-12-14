@@ -6,7 +6,7 @@ Runs all S2D health checks and returns pass/warn/fail results with severity.
 
 ## Synopsis
 
-Executes 11 health checks covering reserve adequacy, disk symmetry, volume health, disk health, NVMe wear, thin overcommit, firmware consistency, rebuild capacity, infrastructure volume presence, cache tier health, and thin provisioning reserve risk.
+Executes 12 health checks covering reserve adequacy, disk symmetry, volume health, disk health, NVMe wear, thin overcommit, firmware consistency, rebuild capacity, infrastructure volume presence, cache tier health, thin provisioning reserve risk, and an informational compute maintenance reserve (N+1) note.
 
 Uses already-collected data from the session cache where available. Run the collector cmdlets first for best results, or they will be invoked automatically.
 

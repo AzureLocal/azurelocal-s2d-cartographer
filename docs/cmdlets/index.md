@@ -27,7 +27,7 @@ Complete parameter reference for all public S2DCartographer cmdlets.
 | [Get-S2DVolumeMap](Get-S2DVolumeMap.md) | Volume resiliency type, footprint, and provisioning detail |
 | [Get-S2DCacheTierInfo](Get-S2DCacheTierInfo.md) | Cache tier configuration, binding ratio, and health |
 | [Get-S2DCapacityWaterfall](Get-S2DCapacityWaterfall.md) | 7-stage theoretical capacity waterfall |
-| [Get-S2DHealthStatus](Get-S2DHealthStatus.md) | All 11 health checks with pass/warn/fail results |
+| [Get-S2DHealthStatus](Get-S2DHealthStatus.md) | All 12 health checks with pass/warn/fail results |
 
 ## Output
 
@@ -41,3 +41,5 @@ Complete parameter reference for all public S2DCartographer cmdlets.
 | Cmdlet | Purpose |
 |---|---|
 | [ConvertTo-S2DCapacity](ConvertTo-S2DCapacity.md) | Convert a capacity value to a dual-unit TiB/TB object |
+| [Export-S2DHealthConfig](Export-S2DHealthConfig.md) | Write the active health-check weights and thresholds to JSON |
+| [Import-S2DHealthConfig](Import-S2DHealthConfig.md) | Validate and activate (or reset) a health-check override for the session |

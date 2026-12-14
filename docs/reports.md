@@ -51,7 +51,7 @@ Pure PowerShell `.docx` — no Microsoft Office or COM automation required. Uses
 - Capacity Waterfall — 7-stage table
 - Physical Disk Inventory — full table with all disk fields
 - Volume Map — per-volume resiliency and capacity
-- Health Assessment — all 11 checks with severity-coded status and remediation guidance
+- Health Assessment — all 12 checks with severity-coded status and remediation guidance
 - Appendix A: TiB vs TB Explanation
 - Appendix B: S2D Reserve Space Best Practices
 
@@ -115,7 +115,7 @@ Multi-tab `.xlsx` using the [ImportExcel](https://github.com/dfinke/ImportExcel)
 | **Physical Disks** | Full disk inventory — node, model, media type, role, capacity, wear %, firmware |
 | **Storage Pool** | Pool name, health, total/allocated/remaining, overcommit ratio, resiliency settings |
 | **Volumes** | All volumes — resiliency, copies, provisioning type, size, footprint, efficiency |
-| **Health Checks** | All 11 checks — name, severity, status, details, remediation |
+| **Health Checks** | All 12 checks — name, severity, status, details, remediation |
 | **Metadata** | Module version, collection timestamp, cluster FQDN, node list |
 
 **Generate:**

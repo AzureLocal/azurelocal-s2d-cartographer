@@ -54,7 +54,7 @@ After each run, `Get-S2DHealthStatus` writes an overall health string to `$Scrip
 
 ---
 
-## The 11 Health Checks
+## The 12 Health Checks
 
 ### 1 — ReserveAdequacy
 
@@ -259,6 +259,31 @@ Checks whether the maximum uncommitted growth of thin-provisioned volumes would 
 > `ReserveAdequacy` compares *current* pool free space against the recommended reserve. `ThinReserveRisk` asks a forward-looking question: if all thin volumes fill up, will the reserve still be intact? Both can be passing today while `ThinReserveRisk` warns about future risk.
 >
 ---
+
+### 12 — MaintenanceReserveN1
+
+**Severity:** Info (always `Pass`)
+
+Informational context only. N+1 and N+2 are compute resiliency targets (CPU and RAM headroom to drain a node for updates or survive a node loss), not a storage-pool reserve. S2DCartographer has no VM allocation data, so it cannot perform a drain assessment. The check reports the raw storage held by the largest node and points you to the compute layer. It never contributes a Warning or Fail to the rollup; storage reserve adequacy is governed by check 1 (`ReserveAdequacy`).
+
+---
+
+## Customizing thresholds and weights
+
+The checks read their weights and threshold bands from `config/health-checks.json` shipped inside the module (12 check definitions). Edit a copy and load it for the current session:
+
+```powershell
+Export-S2DHealthConfig -OutputPath .\my-health-checks.json     # writes the active config
+Import-S2DHealthConfig -Path .\my-health-checks.json -Validate # schema check only, nothing activated
+Import-S2DHealthConfig -Path .\my-health-checks.json           # activate for this PowerShell session
+Import-S2DHealthConfig -Default                                # clear the override
+```
+
+- The override lives in memory only; it never changes the installed module files and ends with the session.
+- A valid file has top-level `version` and `checks`; every check needs `id`, `weight`, `title` and at least one threshold, and every threshold needs `status`, `label` and `points`. A violation throws and lists each problem.
+- `Export-S2DHealthConfig` returns the written file (`System.IO.FileInfo`); `Import-S2DHealthConfig` returns a result object (`validated`, `activated` or `reset`, with `checkCount`, `version`, `path`).
+- With an override active, `Export-S2DHealthConfig` writes the active override instead of the shipped default.
+
 
 ## Examples
 

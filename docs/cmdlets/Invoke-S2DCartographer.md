@@ -11,7 +11,7 @@ Runs the complete S2DCartographer pipeline in a single call:
 1. Connect to the cluster (`Connect-S2DCluster`)
 2. Collect all data — physical disks, pool, volumes, cache tier
 3. Compute the 7-stage capacity waterfall
-4. Run all 11 health checks
+4. Run all 12 health checks
 5. Generate requested report formats (HTML, Word, PDF, Excel, JSON, CSV)
 6. Generate SVG diagrams (if `-IncludeDiagrams`)
 7. Disconnect from the cluster
